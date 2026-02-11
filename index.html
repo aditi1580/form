@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+    <style>
+  *{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+  }
+
+  body{
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+
+    background: linear-gradient(135deg, #ffffff, #e9d5ff, #c084fc);
+  }
+
+  .container{
+    width: 520px;
+  }
+
+  h1{
+    text-align: center;
+    margin-bottom: 18px;
+    font-size: 32px;
+    font-weight: bold;
+    color: #4c1d95;
+    letter-spacing: 1px;
+  }
+
+  form{
+    width: 100%;
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 18px;
+    padding: 28px;
+    box-shadow: 0px 12px 30px rgba(76, 29, 149, 0.25);
+    border: 1px solid rgba(76, 29, 149, 0.12);
+    backdrop-filter: blur(8px);
+  }
+
+  label{
+    display: block;
+    margin-bottom: 6px;
+    font-weight: bold;
+    font-size: 14px;
+    color: #3b0764;
+  }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="password"],
+  input[type="date"],
+  input[type="file"]{
+    width: 100%;
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid rgba(76, 29, 149, 0.25);
+    outline: none;
+    font-size: 14px;
+    background: white;
+
+    transition: 0.3s ease;
+    margin-bottom: 15px;
+  }
+
+  input:focus{
+    border-color: #7c3aed;
+    box-shadow: 0px 0px 0px 4px rgba(124, 58, 237, 0.18);
+    transform: scale(1.01);
+  }
+
+ 
+  .inline{
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin-bottom: 15px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 1px solid rgba(76, 29, 149, 0.15);
+    background: rgba(124, 58, 237, 0.06);
+  }
+
+  .inline label{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    font-weight: 600;
+    color: #4c1d95;
+    cursor: pointer;
+  }
+
+  input[type="radio"],
+  input[type="checkbox"]{
+    transform: scale(1.15);
+    accent-color: #7c3aed;
+    cursor: pointer;
+  }
+
+  button{
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 14px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    color: white;
+
+    /* Purple gradient button */
+    background: linear-gradient(135deg, #7c3aed, #4c1d95);
+    transition: 0.3s ease;
+    margin-top: 5px;
+  }
+
+  button:hover{
+    transform: translateY(-2px);
+    box-shadow: 0px 12px 25px rgba(76, 29, 149, 0.35);
+    background: linear-gradient(135deg, #8b5cf6, #5b21b6);
+  }
+
+  button:active{
+    transform: scale(0.98);
+  }
+
+  h2{
+    text-align: center;
+    margin-top: 22px;
+    color: #4c1d95;
+    font-size: 22px;
+    font-weight: bold;
+  }
+
+  pre{
+    margin-top: 12px;
+    padding: 15px;
+    border-radius: 14px;
+    background: #1e1b4b;
+    color: #e9d5ff;
+    font-size: 14px;
+    overflow-x: auto;
+    box-shadow: 0px 10px 25px rgba(76, 29, 149, 0.25);
+  }
+</style>
+
+
+<body>
+    <div class="container">
+    <h1>FORM</h1>
+
+   <form id="RegistrationForm"> 
+    
+       <label for="name">Name:</label>
+        <input type="text" id="name" name="name"><br><br>
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email"><br><br>
+        <label for="number">Phone Number:</label>
+        <input type="tel" id="number" name="number"><br><br>
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password"><br><br>
+        <label for="confirmpassword">Confirm Password:</label>
+        <input type="password" id="confirmpassword" name="confirmpassword"><br><br>
+
+        <label for="gender">Gender:</label>
+       <div class="inline">
+ <input type="radio" id="male" name="gender" value="male">Male<br><br>
+        <input type="radio" id="female" name="gender" value="female">Female<br><br>
+</div>
+<div class="inline">
+        <label for="Skills">Skills:</label>
+        <input type="checkbox" id="html" name="skills" value="html"> HTML<br><br>
+        <input type="checkbox" id="css" name="skills" value="css"> CSS<br><br>
+        <input type="checkbox" id="javascript" name="skills" value="javascript"> JavaScript<br><br>
+        </div>
+
+            <label>Date of Birth</label>
+    <input type="date" id="dob" />
+    <br><br>
+
+        <label for =Upload file>Upload file:</label>
+        <input type="file" id="file" name="file"><br><br>
+
+        <label>About You</label>
+    <input type="text" id="about" />
+    <br><br>
+
+
+        <button type="submit">Submit</button>
+        
+
+
+    </form>
+    </div>
+
+    <script>
+    const form = document.getElementById('RegistrationForm');
+
+    const dobInput = document.getElementById("dob");
+    const maxDate = new Date();
+    maxDate.setFullYear(maxDate.getFullYear() - 18);
+    dobInput.max = maxDate.toISOString().split("T")[0];
+
+     const nameInput = document.getElementById("name");
+     nameInput.addEventListener("input", function () {
+      if (nameInput.value.trim().length < 3) {
+        nameInput.setCustomValidity("Name must be at least 3 characters long");
+      } else {
+        nameInput.setCustomValidity("");
+      }
+    });
+
+    const inputs = Array.from(form.querySelectorAll("input, button"));
+
+    inputs.forEach((input, index) => {
+    input.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        if (index < inputs.length - 1) {
+          inputs[index + 1].focus();
+        } else {
+          form.requestsubmit();
+        }   
+        }
+    });
+  });   
+
+    form.addEventListener('submit', function(event) {
+        event.preventDefault(); // Prevent form submission
+
+        // Get form values
+        const name = document.getElementById('name').value;
+        const email = document.getElementById('email').value;
+        const number = document.getElementById('number').value;
+        const password = document.getElementById('password').value;
+        const confirmPassword = document.getElementById('confirmpassword').value;
+        const gender = document.querySelector('input[name="gender"]:checked') ? document.querySelector('input[name="gender"]:checked').value : '';      
+        const skills = Array.from(document.querySelectorAll('input[name="skills"]:checked')).map(skill => skill.value);
+        const dob = document.getElementById('dob').value;
+        const dobInput = document.getElementById("dob");
+       const maxDate = new Date();
+        maxDate.setFullYear(maxDate.getFullYear() - 18);
+        dobInput.max = maxDate.toISOString().split("T")[0];
+   
+        const file = document.getElementById('file').files[0];
+        const about = document.getElementById('about').value;
+
+
+        // Validate form data
+        if (!name || !email || !number || !password || !confirmPassword || !gender || skills.length === 0 || !dob || !file || !about) {
+            alert('Please fill in all fields');
+            return;
+        }           
+        if (password !== confirmPassword) {
+            alert('Passwords do not match');
+            return;
+        }
+        // Save data to localStorage
+        const formData = {
+            name,
+            email,
+            number, 
+            gender,
+            skills, 
+            dob,
+            about   
+        };
+        localStorage.setItem('formData', JSON.stringify(formData)); 
+        alert('Form submitted successfully!');
+    });
+
+    
+
+
+
+        
+
+    </script>
+
+
+    
+</body>
+</html>
